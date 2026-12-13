@@ -1,0 +1,141 @@
+{
+  "title": "Changan UNI-V",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Changan UNI-V",
+        "description": "Create the read-only vehicle entities. For service stability, use a polling interval of at least 300 seconds; the default is 500 seconds. Then choose Reconfigure → Account authentication to complete SMS login. Remote vehicle control remains disabled.",
+        "data": {
+          "display_name": "Vehicle name",
+          "scan_interval": "Cloud polling interval (seconds, 300–600)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Changan UNI-V",
+        "menu_options": {
+          "reconfigure_account": "Account authentication",
+          "reconfigure_settings": "Polling and name settings"
+        }
+      },
+      "reconfigure_account": {
+        "title": "Authenticate Gravity Domain account",
+        "description": "The phone number is used only by this flow to request verification codes and is not saved after authentication.",
+        "data": {
+          "phone": "Gravity Domain account phone"
+        }
+      },
+      "reconfigure_settings": {
+        "title": "Change read-only integration settings",
+        "description": "For service stability, use an interval of at least 300 seconds. The default is 500 seconds.",
+        "data": {
+          "display_name": "Vehicle name",
+          "scan_interval": "Cloud polling interval (seconds, 300–600)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Gravity Domain account",
+        "description": "The account session has expired. The phone number is used only by this flow and is not saved after authentication.",
+        "data": {
+          "phone": "Gravity Domain account phone"
+        }
+      },
+      "graphics_captcha": {
+        "title": "Enter the image verification code",
+        "description": "Enter the four digits shown below.\n\n![Verification image]({captcha_url})",
+        "data": {
+          "graphics_code": "Image verification code"
+        }
+      },
+      "sms_code": {
+        "title": "Enter the SMS verification code",
+        "description": "The code is used only for this login and is not written to Home Assistant configuration or logs.",
+        "data": {
+          "sms_code": "SMS verification code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to or validate the Changan service. Try again later.",
+      "invalid_phone": "Enter a valid 11-digit mainland China phone number.",
+      "invalid_graphics_code": "The image verification code is invalid or expired.",
+      "invalid_sms_code": "The SMS verification code is invalid or expired.",
+      "rate_limited": "Too many requests. Try again later.",
+      "request_rejected": "The Changan service rejected the request. Try again later."
+    },
+    "abort": {
+      "authentication_flow_expired": "The authentication flow expired. Start again.",
+      "single_instance_allowed": "Only one Changan UNI-V entry is supported.",
+      "reauth_successful": "Account authentication updated successfully.",
+      "reconfigure_successful": "Configuration updated successfully."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fuel_percent": {
+        "name": "Fuel level"
+      },
+      "remaining_range": {
+        "name": "Remaining range"
+      },
+      "odometer": {
+        "name": "Odometer"
+      },
+      "cabin_temperature": {
+        "name": "Cabin temperature"
+      },
+      "exterior_temperature": {
+        "name": "Exterior temperature"
+      },
+      "fuel_liters": {
+        "name": "Remaining fuel"
+      },
+      "fuel_consumption": {
+        "name": "Fuel consumption"
+      },
+      "battery_voltage": {
+        "name": "12 V battery voltage"
+      },
+      "tire_pressure_fl": {
+        "name": "Front-left tire pressure"
+      },
+      "tire_pressure_fr": {
+        "name": "Front-right tire pressure"
+      },
+      "tire_pressure_rl": {
+        "name": "Rear-left tire pressure"
+      },
+      "tire_pressure_rr": {
+        "name": "Rear-right tire pressure"
+      },
+      "vehicle_reported_at": {
+        "name": "Vehicle reported time"
+      },
+      "soc_percent": {
+        "name": "Battery SOC"
+      },
+      "electric_range": {
+        "name": "Electric range"
+      },
+      "charge_status": {
+        "name": "Charge status"
+      },
+      "avg_energy_consumption": {
+        "name": "Energy consumption"
+      },
+      "raw_field_names": {
+        "name": "Raw field names (diagnostic)"
+      }
+    },
+    "binary_sensor": {
+      "authentication_required": {
+        "name": "Account authentication required"
+      },
+      "engine_running": {
+        "name": "Engine running"
+      },
+      "air_conditioner": {
+        "name": "Air conditioner"
+      }
+    }
+  }
+}

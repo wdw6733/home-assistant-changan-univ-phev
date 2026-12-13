@@ -1,0 +1,141 @@
+{
+  "title": "长安 UNI-V",
+  "config": {
+    "step": {
+      "user": {
+        "title": "设置长安 UNI-V",
+        "description": "创建只读车辆实体。为保证服务稳定性，建议轮询间隔至少为 300 秒，默认值为 500 秒。创建后请在集成菜单中选择“重新配置 → 账户认证”完成短信登录；远程车辆控制保持关闭。",
+        "data": {
+          "display_name": "车辆名称",
+          "scan_interval": "云端轮询间隔（秒，300～600）"
+        }
+      },
+      "reconfigure": {
+        "title": "重新配置长安 UNI-V",
+        "menu_options": {
+          "reconfigure_account": "账户认证",
+          "reconfigure_settings": "轮询和名称设置"
+        }
+      },
+      "reconfigure_account": {
+        "title": "认证引力域账户",
+        "description": "手机号只在本次流程内用于获取验证码，认证成功后不会保存。",
+        "data": {
+          "phone": "引力域账户手机号"
+        }
+      },
+      "reconfigure_settings": {
+        "title": "修改只读集成设置",
+        "description": "为保证服务稳定性，轮询间隔应至少为 300 秒，默认值为 500 秒。",
+        "data": {
+          "display_name": "车辆名称",
+          "scan_interval": "云端轮询间隔（秒，300～600）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新认证引力域账户",
+        "description": "账户会话已经失效。手机号只在本次流程内使用，认证成功后不会保存。",
+        "data": {
+          "phone": "引力域账户手机号"
+        }
+      },
+      "graphics_captcha": {
+        "title": "输入图片验证码",
+        "description": "请填写图片中的 4 位数字。\n\n![图片验证码]({captcha_url})",
+        "data": {
+          "graphics_code": "图片验证码"
+        }
+      },
+      "sms_code": {
+        "title": "输入短信验证码",
+        "description": "验证码只用于本次登录，不会写入 Home Assistant 配置或日志。",
+        "data": {
+          "sms_code": "短信验证码"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接或验证长安服务，请稍后重试。",
+      "invalid_phone": "请输入正确的 11 位中国大陆手机号。",
+      "invalid_graphics_code": "图片验证码无效或已过期，请重新输入。",
+      "invalid_sms_code": "短信验证码无效或已过期，请重新输入。",
+      "rate_limited": "请求过于频繁，请稍后再试。",
+      "request_rejected": "长安服务拒绝了请求，请稍后重试。"
+    },
+    "abort": {
+      "authentication_flow_expired": "认证流程已经过期，请重新开始。",
+      "single_instance_allowed": "仅支持一个长安 UNI-V 配置。",
+      "reauth_successful": "账户认证已成功更新。",
+      "reconfigure_successful": "配置已成功更新。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fuel_percent": {
+        "name": "剩余油量"
+      },
+      "remaining_range": {
+        "name": "剩余续航"
+      },
+      "odometer": {
+        "name": "总里程"
+      },
+      "cabin_temperature": {
+        "name": "车内温度"
+      },
+      "exterior_temperature": {
+        "name": "车外温度"
+      },
+      "fuel_liters": {
+        "name": "剩余油量体积"
+      },
+      "fuel_consumption": {
+        "name": "百公里油耗"
+      },
+      "battery_voltage": {
+        "name": "12V 电瓶电压"
+      },
+      "tire_pressure_fl": {
+        "name": "左前轮胎压"
+      },
+      "tire_pressure_fr": {
+        "name": "右前轮胎压"
+      },
+      "tire_pressure_rl": {
+        "name": "左后轮胎压"
+      },
+      "tire_pressure_rr": {
+        "name": "右后轮胎压"
+      },
+      "vehicle_reported_at": {
+        "name": "车辆上报时间"
+      },
+      "soc_percent": {
+        "name": "剩余电量"
+      },
+      "electric_range": {
+        "name": "纯电续航"
+      },
+      "charge_status": {
+        "name": "充电状态"
+      },
+      "avg_energy_consumption": {
+        "name": "百公里电耗"
+      },
+      "raw_field_names": {
+        "name": "原始字段名(诊断)"
+      }
+    },
+    "binary_sensor": {
+      "authentication_required": {
+        "name": "账户需要认证"
+      },
+      "engine_running": {
+        "name": "发动机运行"
+      },
+      "air_conditioner": {
+        "name": "空调运行"
+      }
+    }
+  }
+}
